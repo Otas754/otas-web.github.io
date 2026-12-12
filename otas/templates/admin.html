@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>OTAS Admin</title>
+  <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Login -->
+  <main id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <form id="login-form" class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-800 flex items-center justify-center text-white font-extrabold text-sm">OT</div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight">OTAS Admin</h1>
+          <p class="text-xs text-slate-500">Enter your admin PIN to continue</p>
+        </div>
+      </div>
+      <div>
+        <label for="pin-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Admin PIN</label>
+        <input id="pin-input" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+      </div>
+      <p id="login-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">Sign in</button>
+      <a href="/" class="block text-center text-xs text-slate-500 hover:text-slate-800">&larr; Back to website</a>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="dash-view" class="hidden">
+    <header class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-800 flex items-center justify-center text-white font-extrabold text-sm">OT</div>
+          <h1 class="font-extrabold text-lg">OTAS Admin</h1>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <a href="/" class="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">Website</a>
+          <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Summary">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total</div><div id="stat-total" class="mt-1 text-2xl font-extrabold">0</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Pending</div><div id="stat-pending" class="mt-1 text-2xl font-extrabold">0</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold uppercase tracking-wider text-blue-700">In progress</div><div id="stat-progress" class="mt-1 text-2xl font-extrabold">0</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Completed</div><div id="stat-done" class="mt-1 text-2xl font-extrabold">0</div></div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+        <input id="search-input" type="search" placeholder="Search name, contact, reference or notes" aria-label="Search" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        <select id="division-filter" aria-label="Division" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+          <option value="all">All divisions</option>
+          <option value="Laptop Repair">Laptop Repair</option>
+          <option value="Pine Plantation">Pine Plantation</option>
+        </select>
+        <select id="status-filter" aria-label="Status" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+          <option value="all">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button id="refresh-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold">Refresh</button>
+        <button id="export-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Export CSV</button>
+      </section>
+
+      <p id="dash-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+      <section id="ticket-list" class="space-y-3" aria-live="polite"></section>
+      <p id="last-updated" class="text-xs text-slate-400 text-center"></p>
+    </main>
+  </div>
+
+  <script src="{{ asset('js/admin.js') }}" defer></script>
+</body>
+</html>
